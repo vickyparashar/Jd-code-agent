@@ -26,15 +26,23 @@ Vicky's calling-agent project: spare rooted Galaxy A30s (Jio SIM) as GSM gateway
 - Test on own number first; dealer calls only with explicit list+approval.
 - Agent truthfully identifies as AI calling on Vicky's behalf.
 
-## Update 28 Dec 2026 afternoon
-- MCP connected via SSH helper (token stays on server, never in chat/repo).
-  5 tools verified: gateway_status, start_call, call_status, hang_up, call_result.
-- Sample call to owner's number via MCP: female voice audible, route verified,
-  clean hangup. Agent heard "hazaar rupay" for price — Hindi STT still weak.
-- Human-1 q8 on Colab T4: Hindi natural, VRAM ~8.4GB, load ~15-30 min,
-  139ms/step vs 80ms frame = lag grows on live call. Daily load impractical
-  (free session ends in hours). Production = CPU pipeline.
-- First real shop call (fog lamp price enquiry, number scrubbed):
-  price ₹200, time 2 hours, warranty none. Caveat: script generic fog lamp,
-  did not say Nano explicitly — ₹200 scope (fitting vs lamp) unconfirmed.
-- Repo made public by owner's decision to highlight the work.
+## Update 28 Dec 2026 — big Hindi STT
+- Live STT upgraded: vosk-model-small-hi-0.22 (79MB) -> vosk-model-hi-0.22
+  (big Hindi, 2.8GB on disk, ~3.3GB RAM). Agent auto-selects big model if
+  present, small as fallback. Load ~8-60s at service start.
+- Recordings A/B test: big model correctly heard price range
+  "teen hazaar rupay se lekar saat hazaar rupay tak" and
+  "Vicky ji ko bolo mere se baat karne ke liye"; small model garbled both.
+  Decode RTF 0.14-0.40 on 4 CPU — realtime OK.
+- Big model does not support runtime grammar graphs, so live path now uses
+  a single open-vocab decoder (less CPU, same/better accuracy).
+- Price-range handling: if shop quotes a range, agent stores it as
+  unconfirmed and asks a natural follow-up instead of repeating the price
+  question. New female prompt `range.wav` rendered with Tiny Voca.
+- Post-call verifier: server/conversation/postcall_whisper.py
+  (faster-whisper medium int8, Hindi) writes <recording>.whisper.json.
+  ~59s for a 36s call incl. model load — post-call only, not live.
+- 10 Gurgaon shop calls done for Nano fog light (first question:
+  availability). One shop quoted ~Rs3,000 range / 1 hour (unconfirmed),
+  one clearly unavailable, rest unclear/no-answer. Shop numbers scrubbed.
+- Gateway verified ready=true after upgrade. No shop calls after upgrade yet.

@@ -14,7 +14,8 @@ from datetime import datetime, timezone
 BASE = os.path.dirname(os.path.abspath(__file__))
 PROMPTS = os.path.join(BASE, "prompts")
 RECORDINGS = os.path.join(BASE, "recordings")
-VOSK_MODEL = os.path.join(BASE, "models", "vosk-model-small-hi-0.22")
+_big = os.path.join(BASE, "models", "vosk-model-hi-0.22")
+VOSK_MODEL = os.environ.get("VOSK_MODEL_PATH") or (_big if os.path.isdir(_big) else os.path.join(BASE, "models", "vosk-model-small-hi-0.22"))
 HOST, PORT = "127.0.0.1", 9092
 FRAME = 320  # 20 ms @ 8 kHz s16le
 
@@ -148,7 +149,7 @@ def main():
         from vosk import Model, SetLogLevel
         SetLogLevel(-1)
         vosk_model = Model(VOSK_MODEL)
-        print("Vosk Hindi model loaded", flush=True)
+        print("Vosk Hindi model loaded:", VOSK_MODEL, flush=True)
     srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
     srv.bind((HOST, PORT)); srv.listen(2)
