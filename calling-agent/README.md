@@ -25,3 +25,16 @@ Vicky's calling-agent project: spare rooted Galaxy A30s (Jio SIM) as GSM gateway
 - No secrets in repo. Tokens/passwords/keys live only on server.
 - Test on own number first; dealer calls only with explicit list+approval.
 - Agent truthfully identifies as AI calling on Vicky's behalf.
+
+## Update 28 Dec 2026 afternoon
+- MCP connected via SSH helper (token stays on server, never in chat/repo).
+  5 tools verified: gateway_status, start_call, call_status, hang_up, call_result.
+- Sample call to owner's number via MCP: female voice audible, route verified,
+  clean hangup. Agent heard "hazaar rupay" for price — Hindi STT still weak.
+- Human-1 q8 on Colab T4: Hindi natural, VRAM ~8.4GB, load ~15-30 min,
+  139ms/step vs 80ms frame = lag grows on live call. Daily load impractical
+  (free session ends in hours). Production = CPU pipeline.
+- First real shop call (fog lamp price enquiry, number scrubbed):
+  price ₹200, time 2 hours, warranty none. Caveat: script generic fog lamp,
+  did not say Nano explicitly — ₹200 scope (fitting vs lamp) unconfirmed.
+- Repo made public by owner's decision to highlight the work.
